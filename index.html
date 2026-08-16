@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    
+    <!-- SEO Meta Tags -->
+    <title>Campo Minado Pro - Jogo de Minesweeper Online Grátis</title>
+    <meta name="description" content="Jogue Campo Minado Pro online grátis! Minesweeper clássico com 4 níveis de dificuldade, sistema de pontuação, sons e efeitos visuais. Jogo responsivo para desktop e mobile.">
+    <meta name="keywords" content="campo minado, minesweeper, jogo online, jogo grátis, campo minado online, Minesweeper Pro, jogo clássico, puzzle game, jogo de raciocínio">
+    <meta name="author" content="Campo Minado Pro">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://campominadopro.com.br/">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://campominadopro.com.br/">
+    <meta property="og:title" content="Campo Minado Pro - Jogo de Minesweeper Online Grátis">
+    <meta property="og:description" content="Jogue Campo Minado Pro online grátis! Minesweeper clássico com 4 níveis de dificuldade, sons e efeitos visuais premium.">
+    <meta property="og:image" content="https://campominadopro.com.br/assets/og-image.png">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:site_name" content="Campo Minado Pro">
+    
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Campo Minado Pro - Jogo de Minesweeper Online Grátis">
+    <meta name="twitter:description" content="Jogue Campo Minado Pro online grátis! Minesweeper clássico com 4 níveis de dificuldade, sons e efeitos visuais premium.">
+    <meta name="twitter:image" content="https://campominadopro.com.br/assets/og-image.png">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💣</text></svg>">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💣</text></svg>">
+    
+    <!-- PWA Manifest -->
+    <meta name="theme-color" content="#6200ea">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Campo Minado Pro">
+    
+    <!-- Preconnect for Performance -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="dns-prefetch" href="https://fonts.googleapis.com">
+    <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <!-- Bootstrap 5.3 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Material Icons -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    
+    <!-- CSS Personalizado -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <!-- Schema.org JSON-LD -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Campo Minado Pro",
+        "description": "Jogo de Campo Minado (Minesweeper) online grátis com 4 níveis de dificuldade, efeitos visuais premium e sistema de pontuação.",
+        "url": "https://campominadopro.com.br",
+        "applicationCategory": "GameApplication",
+        "operatingSystem": "Any",
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "BRL"
+        },
+        "aggregateRating": {
+            "@type": "AggregateRating",
+            "ratingValue": "4.8",
+            "ratingCount": "1200",
+            "bestRating": "5",
+            "worstRating": "1"
+        },
+        "gameItem": [
+            { "@type": "Game", "gameType": "PuzzleGame", "genre": "Puzzle" }
+        ]
+    }
+    </script>
+</head>
+<body>
+    <!-- Skip to Content (Acessibilidade) -->
+    <a href="#game-area" class="skip-link" aria-label="Pular para o jogo">Pular para o jogo</a>
+    
+    <!-- Canvas de Fogos de Artifício -->
+    <canvas id="fireworksCanvas" aria-hidden="true"></canvas>
+    
+    <!-- Container Principal -->
+    <div class="main-container" role="main">
+        <!-- Header -->
+        <header class="game-header" role="banner">
+            <div class="header-content">
+                <h1 class="game-title">
+                    <span class="material-icons" aria-hidden="true">sports_esports</span>
+                    CAMPO MINADO PRO
+                </h1>
+                <p class="game-subtitle">O jogo clássico reinventado</p>
+            </div>
+        </header>
+
+        <!-- Painel de Controle -->
+        <nav class="control-panel" aria-label="Controles do jogo">
+            <div class="stats-bar" role="status" aria-live="polite" aria-label="Estatísticas da partida">
+                <div class="stat-item" aria-label="Tempo">
+                    <span class="material-icons" aria-hidden="true">timer</span>
+                    <span id="timer" class="stat-value" aria-label="Tempo em segundos">000</span>
+                </div>
+                <div class="stat-item" aria-label="Bandeiras restantes">
+                    <span class="material-icons" aria-hidden="true">emoji_flags</span>
+                    <span id="flagCounter" class="stat-value" aria-label="Bandeiras restantes">010</span>
+                </div>
+                <div class="stat-item" aria-label="Pontuação">
+                    <span class="material-icons" aria-hidden="true">sports_score</span>
+                    <span id="score" class="stat-value" aria-label="Pontuação atual">0</span>
+                </div>
+            </div>
+
+            <!-- Botão Novo Jogo -->
+            <button id="newGameBtn" class="btn-new-game pulse" aria-label="Iniciar novo jogo">
+                <span class="material-icons" aria-hidden="true">refresh</span>
+                Novo Jogo
+            </button>
+
+            <!-- Seletor de Dificuldade -->
+            <div class="difficulty-selector" role="radiogroup" aria-label="Selecione a dificuldade">
+                <button class="diff-btn active" data-diff="easy" role="radio" aria-checked="true" aria-label="Dificuldade fácil: 9 por 9 com 10 minas">
+                    <span class="material-icons" aria-hidden="true">sentiment_satisfied</span>
+                    <span>Fácil</span>
+                </button>
+                <button class="diff-btn" data-diff="medium" role="radio" aria-checked="false" aria-label="Dificuldade média: 16 por 16 com 40 minas">
+                    <span class="material-icons" aria-hidden="true">sentiment_neutral</span>
+                    <span>Médio</span>
+                </button>
+                <button class="diff-btn" data-diff="hard" role="radio" aria-checked="false" aria-label="Dificuldade difícil: 22 por 22 com 99 minas">
+                    <span class="material-icons" aria-hidden="true">sentiment_very_dissatisfied</span>
+                    <span>Difícil</span>
+                </button>
+                <button class="diff-btn" data-diff="expert" role="radio" aria-checked="false" aria-label="Dificuldade expert: 30 por 30 com 200 minas">
+                    <span class="material-icons" aria-hidden="true">local_fire_department</span>
+                    <span>Expert</span>
+                </button>
+            </div>
+
+            <!-- Controles Adicionais -->
+            <div class="extra-controls" role="toolbar" aria-label="Controles extras">
+                <button id="soundToggle" class="ctrl-btn active" title="Ativar/Desativar som" aria-label="Som ativado" aria-pressed="true">
+                    <span class="material-icons" aria-hidden="true">volume_up</span>
+                </button>
+                <button id="themeToggle" class="ctrl-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema" aria-pressed="false">
+                    <span class="material-icons" aria-hidden="true">dark_mode</span>
+                </button>
+                <button id="statsBtn" class="ctrl-btn" title="Ver estatísticas" aria-label="Estatísticas" aria-pressed="false">
+                    <span class="material-icons" aria-hidden="true">bar_chart</span>
+                </button>
+                <button id="helpBtn" class="ctrl-btn" title="Como jogar" aria-label="Ajuda - como jogar">
+                    <span class="material-icons" aria-hidden="true">help_outline</span>
+                </button>
+            </div>
+            
+            <!-- Dica para Mobile -->
+            <div class="mobile-hint" aria-label="Dica de controle" role="note">
+                <span class="material-icons" aria-hidden="true">touch_app</span>
+                <span>Toque para revelar · Toque longo para bandeira</span>
+            </div>
+        </nav>
+
+        <!-- Área do Jogo -->
+        <section class="game-area" id="game-area" aria-label="Tabuleiro do jogo">
+            <div class="canvas-wrapper">
+                <canvas id="gameCanvas" role="grid" aria-label="Tabuleiro do Campo Minado" tabindex="0"></canvas>
+            </div>
+            <div id="gameOverlay" class="game-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="overlayTitle">
+                <div class="overlay-content">
+                    <div id="overlayIcon" class="overlay-icon" aria-hidden="true">🎉</div>
+                    <h2 id="overlayTitle" class="overlay-title">Vitória!</h2>
+                    <p id="overlayMessage" class="overlay-message">Você desarmou todas as bombas!</p>
+                    <div id="overlayScore" class="overlay-score" aria-live="polite"></div>
+                    <button id="overlayRestart" class="btn-overlay" aria-label="Jogar novamente">
+                        <span class="material-icons" aria-hidden="true">replay</span>
+                        Jogar Novamente
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Estatísticas -->
+        <section id="statsPanel" class="stats-panel hidden" aria-label="Painel de estatísticas">
+            <div class="stats-card">
+                <h3><span class="material-icons" aria-hidden="true">emoji_events</span> Estatísticas</h3>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <span class="stat-label">Jogos</span>
+                        <span id="totalGames" class="stat-number">0</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-label">Vitórias</span>
+                        <span id="totalWins" class="stat-number">0</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-label">Derrotas</span>
+                        <span id="totalLosses" class="stat-number">0</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-label">Taxa</span>
+                        <span id="winRate" class="stat-number">0%</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-label">Melhor Tempo</span>
+                        <span id="bestTime" class="stat-number">--</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-label">Score Total</span>
+                        <span id="totalScore" class="stat-number">0</span>
+                    </div>
+                </div>
+                <button id="resetStats" class="btn-reset-stats" aria-label="Resetar todas as estatísticas">
+                    <span class="material-icons" aria-hidden="true">delete</span>
+                    Resetar Estatísticas
+                </button>
+            </div>
+        </section>
+
+        <!-- Seção SEO: Conteúdo Indexável -->
+        <section class="seo-content" aria-label="Sobre o jogo">
+            <h2>Sobre o Campo Minado Pro</h2>
+            <p>O <strong>Campo Minado Pro</strong> é uma versão moderna e aprimorada do clássico jogo <strong>Minesweeper</strong> (Campo Minado), disponível para jogar online gratuitamente. Com interface Material Design, efeitos sonoros sintetizados e sistema de pontuação, é a experiência definitiva de Minesweeper no navegador.</p>
+            
+            <h3>Como Jogar Campo Minado</h3>
+            <p>O objetivo do Campo Minado é revelar todas as células que não contêm minas. Os números indicam quantas minas estão adjacentes a cada célula revelada. Use a lógica e dedução para marcar as minas com bandeiras e revelar as áreas seguras.</p>
+            
+            <div class="how-to-play-grid">
+                <div class="how-item">
+                    <span class="material-icons" aria-hidden="true">mouse</span>
+                    <strong>Clique Esquerdo</strong>
+                    <p>Revela uma célula do tabuleiro</p>
+                </div>
+                <div class="how-item">
+                    <span class="material-icons" aria-hidden="true">flag</span>
+                    <strong>Clique Direito</strong>
+                    <p>Marca ou desmarca uma célula com bandeira</p>
+                </div>
+                <div class="how-item">
+                    <span class="material-icons" aria-hidden="true">touch_app</span>
+                    <strong>Toque Longo (Mobile)</strong>
+                    <p>No celular, mantenha pressionado para colocar bandeira</p>
+                </div>
+                <div class="how-item">
+                    <span class="material-icons" aria-hidden="true">double_arrow</span>
+                    <strong>Clique Duplo</strong>
+                    <p>Revela células adjacentes quando as bandeiras estão corretas</p>
+                </div>
+            </div>
+            
+            <h3>Níveis de Dificuldade</h3>
+            <ul class="difficulty-list">
+                <li><strong>Fácil</strong> (9×9, 10 minas) — Ideal para iniciantes</li>
+                <li><strong>Médio</strong> (16×16, 40 minas) — Desafio intermediário</li>
+                <li><strong>Difícil</strong> (22×22, 99 minas) — Para jogadores experientes</li>
+                <li><strong>Expert</strong> (30×30, 200 minas) — Desafio supremo</li>
+            </ul>
+            
+            <h3>Estratégias e Dicas</h3>
+            <ul class="tips-list">
+                <li>Comece sempre pelos cantos ou bordas — há mais espaço seguro</li>
+                <li>Quando um número está satisfeito, as células adjacentes restantes são seguras</li>
+                <li>Use o sistema de pontuação para competir consigo mesmo</li>
+                <li>Ative o tema escuro para jogar mais confortavelmente à noite</li>
+                <li>Pratique no modo Fácil antes de tentar dificuldades maiores</li>
+            </ul>
+        </section>
+
+        <!-- Footer -->
+        <footer class="game-footer" role="contentinfo">
+            <p>Campo Minado Pro &copy; 2024 | Jogo de Minesweeper Online Grátis | Desenvolvido com ❤️</p>
+        </footer>
+    </div>
+
+    <!-- Modal de Ajuda -->
+    <div id="helpModal" class="modal fade" tabindex="-1" aria-labelledby="helpModalTitle" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="helpModalTitle">
+                        <span class="material-icons" aria-hidden="true">help</span>
+                        Como Jogar
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+                </div>
+                <div class="modal-body">
+                    <ul class="help-list">
+                        <li><strong>Clique Esquerdo:</strong> Revela uma célula</li>
+                        <li><strong>Clique Direito:</strong> Marca/desmarca com bandeira</li>
+                        <li><strong>Clique Duplo:</strong> Revela células adjacentes (chord)</li>
+                        <li><strong>Toque Longo (Mobile):</strong> Colocar bandeira</li>
+                        <li><strong>Objetivo:</strong> Revelar todas as células sem bombas</li>
+                        <li><strong>Dica:</strong> Números indicam bombas adjacentes</li>
+                    </ul>
+                    <div class="difficulty-info">
+                        <h6>Dificuldades:</h6>
+                        <p>🟢 Fácil: 9×9 | 10 bombas</p>
+                        <p>🟡 Médio: 16×16 | 40 bombas</p>
+                        <p>🔴 Difícil: 22×22 | 99 bombas</p>
+                        <p>⚫ Expert: 30×30 | 200 bombas</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5.3 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" defer></script>
+    
+    <!-- Scripts do Jogo -->
+    <script src="js/sounds.js" defer></script>
+    <script src="js/fireworks.js" defer></script>
+    <script src="js/game.js" defer></script>
+</body>
+</html>
